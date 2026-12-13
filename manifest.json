@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "RxReserve",
+  "short_name": "RxReserve",
+  "description": "Your disaster backup for daily medicines",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f2",
+  "theme_color": "#214e45",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

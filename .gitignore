@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+# OS
+.DS_Store
+# Env / secrets
+.env
+.env.*
+*.pem
+*.key
+# Build / Netlify
+.netlify/
+dist/
+build/
+.cache/
+# Logs
+*.log

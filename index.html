@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214e45">
+  <meta name="description" content="Count, rotate, and explain your disaster backup of daily medicines. Private, on your device.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>RxReserve — Your disaster backup for daily medicines</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./logic.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to your medicine kit</a>
+  <header class="app-header">
+    <a href="#" class="brand" aria-label="RxReserve home"><span class="brand-mark" aria-hidden="true">Rx<span>+</span></span><span>RxReserve<small>Your disaster backup for daily medicines</small></span></a>
+    <div class="device-status"><span class="status-dot" aria-hidden="true"></span><span id="offline-status">Stored on this device</span></div>
+  </header>
+  <main id="main">
+    <noscript><p class="notice error">Enable JavaScript to use RxReserve. No data is sent to a server.</p></noscript>
+    <div id="storage-error" class="notice error" role="alert" hidden></div>
+    <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+    <section class="intro" aria-labelledby="intro-title">
+      <div><h1 id="intro-title">A little preparation.<br>A steadier tomorrow.</h1><p>Keep your daily medicines counted, up to date,<br class="desktop-break"> and ready to explain when it matters.</p></div>
+      <div class="intro-actions"><button id="sample-button" class="button secondary">Try with sample data</button><p>No account. No uploads. Just your kit.</p></div>
+    </section>
+    <div id="sample-banner" class="notice sample-notice" hidden><strong>Fictional sample kit</strong><span>These example prescriptions are for demonstration, not treatment advice.</span></div>
+    <section class="overview" aria-labelledby="overview-title">
+      <div class="overview-main"><p class="eyebrow" id="overview-title">Your backup at a glance</p><div class="coverage-line"><strong id="overall-days">—</strong><span>days covered</span></div><p id="overall-label">Add your first medicine to check your backup.</p></div>
+      <div class="overview-detail"><p id="overall-message" class="overall-message">Start with what you have.</p><p id="overall-detail">Count only the medicines set aside in your disaster kit.</p><div id="day-track" class="day-track" aria-hidden="true"></div><p id="other-shortfalls" class="small"></p></div>
+      <div class="target-control"><label for="target">Backup target</label><select id="target"><option value="3">3 days</option><option value="7" selected>7 days</option><option value="14">14 days</option></select><p>Agree on your supply with your clinician or pharmacist.</p></div>
+    </section>
+    <nav class="section-nav" aria-label="Kit sections"><a href="#medicines">Your medicines</a><a href="#rotation">Rotation plan</a><a href="#shelter">Shelter card <span lang="ja">/ お薬カード</span></a></nav>
+    <div class="workspace">
+      <section id="medicines" class="medicine-section" aria-labelledby="medicines-title">
+        <div class="section-heading"><div><h2 id="medicines-title">Your medicines <span id="medicine-count" class="count">0</span></h2><p>A small inventory for the days you need it most.</p></div><button class="button" id="add-medicine">+ Add medicine</button></div>
+        <div id="medicine-list" class="medicine-list"></div>
+        <p class="section-note">Use the same unit for dose and stock (tablets, mL, or prescribed units). Strength is a label, not a calculation. For variable schedules, ask your pharmacist how to record them.</p>
+      </section>
+      <aside id="rotation" class="rotation-section" aria-labelledby="rotation-title">
+        <div class="section-heading"><div><h2 id="rotation-title">Keep it in rotation</h2><p>Swap the oldest supply first.</p></div><span class="rotation-symbol" aria-hidden="true">↻</span></div>
+        <form id="margin-form" class="margin-form" novalidate><label for="margin">Remind me before expiry</label><div class="input-action"><input id="margin" name="margin" type="number" min="0" max="3650" step="1" value="30" aria-describedby="margin-error"><span>days</span><button class="button secondary" type="submit">Set</button></div><p class="field-error" id="margin-error"></p></form>
+        <ol id="rotation-list" class="rotation-list"></ol>
+        <button id="export-calendar" class="button secondary full-width" disabled>Download calendar reminders</button><p class="small">An .ics file for your calendar. Past swap dates stay in the past; arrange a replacement now. Calendar alerts depend on your calendar settings.</p>
+      </aside>
+    </div>
+    <section id="shelter" class="shelter-section" aria-labelledby="shelter-title">
+      <div class="section-heading"><div><h2 id="shelter-title">Your medicines, clearly explained.</h2><p>A card to share with shelter staff, in English and Japanese.</p></div><div class="button-row"><button id="copy-card" class="button secondary">Copy as text</button><button id="print-card" class="button">Print shelter card</button></div></div>
+      <div class="shelter-layout">
+        <form id="person-form" novalidate><h3>Personal details <span class="optional">optional</span></h3><label for="person-name">Person name / <span lang="ja">氏名</span></label><input id="person-name" name="personName" autocomplete="off"><label for="conditions">Conditions / <span lang="ja">病名</span></label><textarea id="conditions" name="conditions" rows="2"></textarea><label for="contact">Prescribing clinic / pharmacy contact<br><span lang="ja">処方元・薬局の連絡先</span></label><textarea id="contact" name="contact" rows="3"></textarea><button class="button secondary" type="submit">Save card details</button><p id="person-save-status" class="small">Optional details are saved when you press Save.</p></form>
+        <div><div id="card-preview" class="card-preview"></div><p class="small card-hint">Prints on one A4 page. Large lists are scaled down; check the preview for readability. Entered names and notes are shown as written in both columns.</p></div>
+      </div>
+    </section>
+    <footer><div><strong>Prepared at home. Available offline.</strong><p>This is an inventory aid, not a prescription. Follow your prescribed dose and storage instructions. Do not change treatment to build a reserve.</p><p>Your data stays in this browser. Clearing browser data removes your kit.</p></div><button id="clear-data" class="text-button danger">Clear all data</button></footer>
+  </main>
+  <dialog id="medicine-dialog" aria-labelledby="medicine-dialog-title">
+    <form id="medicine-form" novalidate>
+      <div class="dialog-header"><h2 id="medicine-dialog-title">Add a medicine</h2><button id="close-medicine" class="icon-button" type="button" aria-label="Close medicine form">×</button></div>
+      <p class="small">Copy the details from your prescription label. All fields except strength and storage notes are required.</p>
+      <div class="form-grid">
+        <div class="span-two"><label for="medicine-name">Medicine name</label><input id="medicine-name" name="name" required aria-describedby="name-error"><p id="name-error" class="field-error"></p></div>
+        <div class="span-two"><label for="strength">Strength <span class="optional">optional</span></label><input id="strength" name="strength" placeholder="e.g. 500 mg tablet" aria-describedby="strength-hint"><p class="small" id="strength-hint">Include the unit, such as tablet or mL.</p></div>
+        <div><label for="dose">Dose per intake</label><input id="dose" name="dose" type="number" min="0" step="any" required inputmode="decimal" aria-describedby="dose-error"><p id="dose-error" class="field-error"></p></div>
+        <div><label for="intakes">Intakes per day</label><input id="intakes" name="intakes" type="number" min="0" step="any" required inputmode="decimal" aria-describedby="intakes-error"><p id="intakes-error" class="field-error"></p></div>
+        <div><label for="units">Units in your backup kit</label><input id="units" name="units" type="number" min="0" step="any" required inputmode="decimal" aria-describedby="units-error"><p id="units-error" class="field-error"></p></div>
+        <div><label for="expiry">Earliest expiry date</label><input id="expiry" name="expiry" type="text" inputmode="numeric" placeholder="YYYY-MM-DD" required aria-describedby="expiry-error"><p id="expiry-error" class="field-error"></p></div>
+        <div class="span-two"><label for="storage">Storage notes <span class="optional">optional</span></label><textarea id="storage" name="storage" rows="2" placeholder="e.g. Keep in the original blister / PTP sheet"></textarea></div>
+        <label class="checkbox-label span-two" for="critical"><input id="critical" name="critical" type="checkbox"><span><strong>Critical medicine</strong><small>Missing doses is dangerous. Prioritize this medicine in the kit status.</small></span></label>
+      </div>
+      <p id="medicine-save-error" class="field-error" role="alert"></p>
+      <div class="dialog-actions"><button id="cancel-medicine" class="button secondary" type="button">Cancel</button><button class="button" type="submit">Save medicine</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title"><h2 id="confirm-title">Confirm change</h2><p id="confirm-message"></p><div class="dialog-actions"><button id="confirm-cancel" class="button secondary">Cancel</button><button id="confirm-accept" class="button danger-button">Confirm</button></div></dialog>
+  <dialog id="text-dialog" aria-labelledby="text-title"><h2 id="text-title">Copy your card</h2><p>Automatic copy is unavailable. Select and copy this text.</p><label for="card-text">Bilingual medicine card</label><textarea id="card-text" rows="14" readonly></textarea><div class="dialog-actions"><button id="close-text" class="button">Close</button></div></dialog>
+  <div id="print-root" aria-hidden="true"><div id="print-content"></div></div>
+</body>
+</html>
