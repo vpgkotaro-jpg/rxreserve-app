@@ -6,6 +6,10 @@ RxReserve is a small, offline-first web app for people who take regular prescrip
 
 No account, build step, backend, package installation, CDN, analytics, or external network requests are needed by the app.
 
+**Try it:** https://vpgkotaro-jpg.github.io/rxreserve-app/ (press **Try with sample data**; nothing to sign up for).
+
+**How it differs from medicine-notebook and pill-reminder apps:** those record what was prescribed or remind you to take today's dose. RxReserve answers a different question, the one disaster guidance asks: *of the spare supply set aside at home, how many days does it cover, which medicine runs out first, and when must it be swapped before it expires?* It then puts that kit on one printable English/Japanese card for people who have never met you.
+
 ## Inspiration
 
 After earthquakes in Japan, local clinics and pharmacies can be damaged or unavailable, including those people would normally rely on near evacuation shelters. Access to care and medicine supplies can be disrupted for days. [Minato City's disaster medicine guidance](https://www.city.minato.tokyo.jp/imuyakuji/saigaijiokusuri.html) specifically warns that a regular clinic or pharmacy may be affected and recommends keeping three days of regular medicines, preferably about seven, while rotating older stock. [Tokyo's pharmacy disaster continuity guide](https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/yakkyoku-bcp) describes disruption to the normal medicine supply chain after a disaster.
@@ -33,7 +37,7 @@ For someone taking daily medicine for epilepsy, Parkinson's disease, diabetes, o
    python3 -m http.server 8765 --bind 127.0.0.1
    ```
 
-   Visit `http://localhost:8765/`. This server only serves files; there is no application backend. A published copy should use HTTPS. Nothing is automatically deployed by this repository.
+   Visit `http://localhost:8765/`. This server only serves files; there is no application backend. The public copy above is served over HTTPS by GitHub Pages from the `main` branch.
 3. Select **Try with sample data**, or add the medicines actually set aside in your backup kit. Sample loading asks before replacing an existing kit.
 4. Copy your prescribed dose accurately. Use the same quantity unit for dose and stock: for example, tablets with tablets, or mL with mL. Include the unit in the free-text strength label. Record zero if the kit has no units left. Do not enter the strength in mg as the tablet count.
 5. Choose the target and a rotation margin (30 days by default). Arrange a suitable backup and storage plan with your clinician or pharmacist. The app cannot model variable schedules, temperature damage, or multiple expiry batches; use the earliest expiry for the entire entered supply.
